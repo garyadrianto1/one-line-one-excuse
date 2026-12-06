@@ -17,6 +17,12 @@ def main():
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE)
+    with open(os.path.join(d, "entry.txt"), "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != LINE:
+        raise SystemExit("entry.txt does not match the intended line")
+    if not 1 <= len(written) <= 200 or not written.strip():
+        raise SystemExit("entry.txt length outside the 1-200 character gate")
 
 
 if __name__ == "__main__":
